@@ -9,5 +9,10 @@ module.exports = {
   productName: brand.name,
   files: ['src/**/*', 'assets/**/*', 'package.json', 'ASSETS.md', 'LICENSE', 'NOTICE.md'],
   extraResources: [{ from: 'build/native', to: 'native', filter: ['*.exe'] }],
-  win: { icon: 'assets/icons/app.ico', target: ['dir'], signExecutable: false }
+  win: { icon: 'assets/icons/app.ico', target: ['dir'], signExecutable: false },
+  nsis: {
+    artifactName: 'Antigravity-Context-Widget-Setup-${version}-${arch}.${ext}',
+    perMachine: false,
+    include: 'tools/installer.nsh'
+  }
 };

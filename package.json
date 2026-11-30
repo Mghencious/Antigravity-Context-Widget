@@ -14,6 +14,7 @@
     "build:native": "powershell.exe -NoProfile -ExecutionPolicy Bypass -File tools/build-native.ps1",
     "build:icons": "node tools/generate-icons.mjs",
     "build:windows": "npm run build:native && npm run build:icons && electron-builder --config tools/electron-builder.cjs --win --publish never",
+    "build:installer": "npm run build:native && npm run build:icons && electron-builder --config tools/electron-builder.cjs --win nsis --x64 --config.directories.output=build/release --publish never",
     "test": "node --test test/*.test.cjs",
     "test:smoke": "node tools/launch.cjs test/smoke-electron.cjs",
     "test:live": "node tools/launch.cjs test/live-readonly.cjs"

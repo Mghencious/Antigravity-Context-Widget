@@ -11,7 +11,13 @@
 - 当前步骤比上一步下降至少 35% 且释放至少 50K 时，短暂显示压缩释放量。默认轻音由 Web Audio 合成，支持本地导入立绘、按下和松开音频，以及编辑短句。
 - 默认随 Antigravity 工作区显示。任务栏和浮窗接手焦点时保留当前显示状态，切到独立应用或最小化宿主时隐藏。也可以切换为桌面常驻。两种方式都可以拖动立绘或胶囊，靠近屏幕边缘时自动吸附。按住拖动时猫猫保持朝向，松手后按最终位置翻面。鼠标进入立绘或周围的透明热区即可显示设置齿轮。气泡关闭后，其预留空间可穿透点击。托盘可打开设置、控制显示和退出。
 
-## 运行
+## Windows 安装
+
+在 [GitHub Releases](https://github.com/Mghencious/Antigravity-Context-Widget/releases/latest) 下载文件名以 `Setup` 标识的 Windows x64 安装包，双击即可安装到当前用户目录。运行安装版无需另装 Node.js 或 npm。安装包暂未签名，发布页附有 SHA-256 校验值。
+
+打开 Antigravity 后，猫猫会出现在宿主窗口中。也可以点击系统托盘里的猫猫打开设置。要随宿主启动，在「启动与诊断」中开启联动。升级时退出挂件并运行新版安装包，卸载可从 Windows 的「已安装的应用」进入。用户配置和自定义素材保存在个人目录。
+
+## 从源码运行
 
 需要 Windows 10 或更新版本、Node.js 22.13+、npm 及系统自带的 .NET Framework 4.x 编译器与 WPF UI Automation 程序集。
 
@@ -40,5 +46,7 @@ npm run test:live
 Electron 冒烟使用独立的临时配置和合成 SQLite/JSONL。真机检查需要本机已有 Antigravity 数据与打开的宿主窗口，它会比较源文件在检查前后的时间戳和 SHA-256。需要重新生成图标时执行 `npm run build:icons`。执行 `npm run build:windows` 会在 `dist\win-unpacked` 创建本地未签名的 Windows 程序目录。
 
 `src/adapters/` 负责会话索引与日志读取，`src/domain/` 保存计算和交互规则，`src/main/` 管理本地进程、窗口和设置，`src/renderer/` 负责显示与音效。`src/native/` 中的两个 Windows 帮助程序负责窗口跟踪及自启动。统一品牌名称位于 `src/shared/brand.cjs`。
+
+运行 `npm run build:installer` 可在 `build/release` 生成 Windows x64 安装包。
 
 代码许可、素材边界和第三方声明见 [LICENSE](LICENSE)、[ASSETS.md](ASSETS.md) 和 [NOTICE.md](NOTICE.md)。
