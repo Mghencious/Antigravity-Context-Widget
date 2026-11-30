@@ -1,0 +1,26 @@
+{
+  "name": "antigravity-context-widget",
+  "version": "0.1.0",
+  "private": true,
+  "description": "A local Windows context meter for Google Antigravity",
+  "author": "Mghencious",
+  "license": "MIT",
+  "main": "src/main/entry.cjs",
+  "engines": {
+    "node": ">=22.13.0"
+  },
+  "scripts": {
+    "start": "node tools/launch.cjs .",
+    "build:native": "powershell.exe -NoProfile -ExecutionPolicy Bypass -File tools/build-native.ps1",
+    "build:icons": "node tools/generate-icons.mjs",
+    "build:windows": "npm run build:native && npm run build:icons && electron-builder --config tools/electron-builder.cjs --win --publish never",
+    "test": "node --test test/*.test.cjs",
+    "test:smoke": "node tools/launch.cjs test/smoke-electron.cjs",
+    "test:live": "node tools/launch.cjs test/live-readonly.cjs"
+  },
+  "devDependencies": {
+    "electron": "45.1.0",
+    "electron-builder": "26.18.0",
+    "sharp": "0.35.5"
+  }
+}

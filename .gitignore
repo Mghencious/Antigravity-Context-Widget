@@ -1,0 +1,9 @@
+node_modules/
+build/
+dist/
+out/
+.antigravity-context-widget/
+*.log
+*.tmp
+test-results/
+coverage/
