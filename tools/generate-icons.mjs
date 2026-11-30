@@ -5,26 +5,13 @@ import sharp from 'sharp';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const directory = path.join(root, 'assets', 'icons');
-const mascot = path.join(root, 'assets', 'mascot', 'idle.png');
 const sizes = [16, 24, 32, 48, 64, 128, 256];
-const colors = { idle: '#36cba3', high: '#ffc268', critical: '#ff7c87' };
 
-async function avatar(size, color) {
-  const portrait = await sharp(mascot).trim().resize({
-    width: Math.round(size * 1.24), height: Math.round(size * 1.18), fit: 'cover', position: 'north'
+function avatar(size, frame = 'idle') {
+  const portrait = path.join(root, 'assets', 'mascot', frame + '.png');
+  return sharp(portrait).resize(size, size, {
+    fit: 'contain', background: { r: 0, g: 0, b: 0, alpha: 0 }
   }).png().toBuffer();
-  const inner = await sharp(portrait).extract({
-    left: Math.round(size * 0.12), top: 0, width: size, height: size
-  }).png().toBuffer();
-  const layer = Buffer.from('<svg width="' + size + '" height="' + size + '" viewBox="0 0 64 64">' +
-    '<rect x="1" y="1" width="62" height="62" rx="17" fill="#203c53"/>' +
-    '</svg>');
-  const mask = Buffer.from('<svg width="' + size + '" height="' + size + '" viewBox="0 0 64 64">' +
-    '<rect x="1" y="1" width="62" height="62" rx="17" fill="white"/></svg>');
-  const badge = Buffer.from('<svg width="' + size + '" height="' + size + '" viewBox="0 0 64 64">' +
-    '<circle cx="51" cy="51" r="11" fill="#203c53"/><circle cx="51" cy="51" r="7" fill="' + color + '"/></svg>');
-  const base = await sharp(layer).composite([{ input: inner }, { input: mask, blend: 'dest-in' }]).png().toBuffer();
-  return sharp(base).composite([{ input: badge }]).png().toBuffer();
 }
 
 function ico(images) {
@@ -47,8 +34,8 @@ function ico(images) {
 
 await fs.mkdir(directory, { recursive: true });
 await Promise.all([
-  Promise.all(sizes.map(size => avatar(size, colors.idle))).then(images => fs.writeFile(path.join(directory, 'app.ico'), ico(images))),
-  ...Object.entries(colors).map(async ([state, color]) =>
-    fs.writeFile(path.join(directory, 'tray-' + state + '.png'), await avatar(32, color)))
+  Promise.all(sizes.map(size => avatar(size))).then(images => fs.writeFile(path.join(directory, 'app.ico'), ico(images))),
+  ...['idle', 'high', 'critical'].map(async state =>
+    fs.writeFile(path.join(directory, 'tray-' + state + '.png'), await avatar(32, state === 'idle' ? 'idle' : 'sad')))
 ]);
-console.log('Generated app.ico and three original tray states');
+console.log('Generated transparent portrait icons');

@@ -229,6 +229,8 @@ async function boot({ hostRoot = defaultHost, trackerEnabled = true } = {}) {
     const level = observation.current?.context.level || 'idle';
     if (tray && trayLevel !== level) {
       tray.setImage(path.join(assets, 'icons', 'tray-' + level + '.png'));
+      const label = { idle: brand.name, high: brand.name + ' · 上下文预警', critical: brand.name + ' · 上下文危险' };
+      tray.setToolTip(label[level]);
       trayLevel = level;
     }
     broadcast();
